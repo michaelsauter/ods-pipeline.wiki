@@ -1,5 +1,3 @@
-# ODS Pipeline Introduction
-
 ODS provides CI/CD pipeline support based on OpenShift Pipelines. This introduction will walk you through the essentials, and guide you all the way to more advanced topics. Basic knowledge of Kubernetes concepts and OpenShift is assumed. Estimated reading time is about 20 minutes.
 
 ## What is OpenShift Pipelines?
