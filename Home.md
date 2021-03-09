@@ -105,6 +105,8 @@ phases:
     taskRef:
       kind: ClusterTask
       name: ods-build-image
+    runAfter:
+    - backend-build-go
     params:
     - name: image-stream
       value: backend
@@ -166,6 +168,8 @@ phases:
     taskRef:
       kind: ClusterTask
       name: ods-build-image
+    runAfter:
+    - frontend-build-nodejs
     params:
     - name: image-stream
       value: frontend
@@ -268,6 +272,8 @@ phases:
     taskRef:
       kind: ClusterTask
       name: ods-build-image
+    runAfter:
+    - backend-build-go
     workspaces:
     - name: source
       workspace: shared-workspace
