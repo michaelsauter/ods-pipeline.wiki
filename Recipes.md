@@ -78,6 +78,8 @@ phases:
       subPath: frontend
 ```
 
+As there are no dependencies defined between the tasks, OpenShift will automatically schedule them in parallel. This works even though they mount the same volume (backing up the workspace), because Tekton schedules all tasks of a pipeline on the same node by default (making use of an affinity assistant).
+
 Important to note is that you need to explicitly set the `image-stream` and `release-name` parameters, because the default would be derived from the repository name, which is not a good fit in this case.
 
 Further, notice the `subPath` field in the workspace configuration. This ensures that the volume is mounted at this subpath, and therefore the working directory will be set to that folder. Therefore, the tasks have the sources in the expected location. However, there is another benefit from this: the tasks will inspect the Git commit SHA of the subpath, which might differ from the overall repository Git commit SHA. If the Git commit SHA has not changed since a previous build, the task can discover previous artefacts (such as the container image) and avoid to rebuild.
