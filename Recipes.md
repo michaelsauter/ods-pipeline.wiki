@@ -22,6 +22,8 @@ phases:
     taskRef:
       kind: ClusterTask
       name: ods-build-image
+    runAfter:
+    - backend-build-go
     params:
     - name: image-stream
       value: backend
@@ -43,6 +45,8 @@ phases:
     taskRef:
       kind: ClusterTask
       name: ods-build-image
+    runAfter:
+    - frontend-build-nodejs
     params:
     - name: image-stream
       value: frontend
@@ -78,7 +82,7 @@ phases:
       subPath: frontend
 ```
 
-As there are no dependencies defined between the tasks, OpenShift will automatically schedule them in parallel. This works even though they mount the same volume (backing up the workspace), because Tekton schedules all tasks of a pipeline on the same node by default (making use of an affinity assistant).
+As there are no dependencies defined between the frontend and backend "branches", OpenShift will automatically schedule them in parallel. This works even though they mount the same volume (backing up the workspace), because Tekton schedules all tasks of a pipeline on the same node by default (making use of an affinity assistant).
 
 Important to note is that you need to explicitly set the `image-stream` and `release-name` parameters, because the default would be derived from the repository name, which is not a good fit in this case.
 
