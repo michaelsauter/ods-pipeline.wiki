@@ -1,1 +1,35 @@
 Information on each task will be available at a later stage once the tasks have been implemented.
+
+## `ods-deploy-helm`
+
+This tasks depends on the workspace.
+
+It has two main functions:
+
+* Push images into the release namespace
+* Upgrade the Helm release in the release namespace
+
+It reads `ods.yml` from the root of the workspace.
+
+It figures out the release namespace based on given branch / version.
+
+It reads built images from Nexus.
+
+It pushes each built image from the *-cd namespace to the release namespace with Skopeo.
+
+It errors if there is no chart at the configured `chartDir`.
+
+It assumes that one repository is equal to one deployment unit (= has one chart).
+
+If child repositories are configured, it puts any packaged charts for those into `chartDir`/charts.
+
+For monorepos, it is assumed that the chart resources for all components in the repo are inside the `chartDir` already.
+
+It automatically discovers value files based on the following logic:
+
+* `values.yml` if present
+* `values/ENV.yml` (e.g. `values/dev.yml`) if present
+* `values/ENV-DESTINATION.yml` (e.g. `values/dev-default.yml`) if present
+
+
+
