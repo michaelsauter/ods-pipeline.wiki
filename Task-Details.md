@@ -23,7 +23,7 @@ It assumes that one repository is equal to one deployment unit (= has one chart)
 
 It packages charts using the version in the YAML and the Git SHA identifier as build meta data (for lack of better options ... precedence does not matter for us). The packaged charts are uploaded to Nexus.
 
-If child repositories are configured, it looks for any packaged charts in Nexus and puts them into `chartDir`/charts. Open question: what happens when a race occurs and the umbrella pipeline reaches this point before the charts were packaged?
+If child repositories are configured, it looks for any packaged charts in Nexus and puts them into `chartDir`/charts. Open question: what happens when a race occurs and the umbrella pipeline reaches this point before the charts were packaged? Maybe best to check that the commits in use by the umbrella pipeline already have a recorded run in Nexus. If not, require to re-run that repo's pipeline.
 
 For monorepos, it is assumed that the chart resources for all components in the repo are inside the `chartDir` already.
 
