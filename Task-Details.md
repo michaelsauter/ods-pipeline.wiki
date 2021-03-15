@@ -21,7 +21,7 @@ It errors if there is no chart at the configured `chartDir`.
 
 It assumes that one repository is equal to one deployment unit (= has one chart).
 
-It packages charts using the version in the YAML and the Git SHA identifier as build meta data (for lack of better options ... precedence does not matter for us). The packaged charts are uploaded to Nexus.
+It packages charts using the version in the YAML and the Git SHA identifier as build meta data (for lack of better options ... precedence does not matter for us). The packaged charts are uploaded to Nexus. Packaging charts has the advantage that they can be signed, shared with other processes and that the appVersion/version can be set properly to the Git commit SHA.
 
 If child repositories are configured, it looks for any packaged charts in Nexus and puts them into `chartDir`/charts. Open question: what happens when a race occurs and the umbrella pipeline reaches this point before the charts were packaged? Maybe best to check that the commits in use by the umbrella pipeline already have a recorded run in Nexus. If not, require to re-run that repo's pipeline.
 
