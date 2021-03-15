@@ -21,6 +21,8 @@ It errors if there is no chart at the configured `chartDir`.
 
 It assumes that one repository is equal to one deployment unit (= has one chart).
 
+It packages charts using the version in the YAML and the Git SHA identifier as build meta data (for lack of better options ... precedence does not matter for us)
+
 If child repositories are configured, it puts any packaged charts for those into `chartDir`/charts.
 
 For monorepos, it is assumed that the chart resources for all components in the repo are inside the `chartDir` already.
