@@ -35,4 +35,5 @@ It automatically discovers value files based on the following logic:
 
 A downside of using an umbrella chart is that the pipeline task config of the individual repos is ignored - e.g. any values overwrites would not be applied (maybe we should not allow value overwriting at all?).
 
+Potentially add linting of chart (with potential failure?)
 
