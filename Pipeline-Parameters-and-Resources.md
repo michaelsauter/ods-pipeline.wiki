@@ -14,6 +14,11 @@ The following parameters are set by the ODS webhook interceptor on every pipelin
 * `trigger-event`: The type of webhook event triggering the pipeline (e.g. `repo:refs_changed`).
 * `comment`: If a comment can be extracted from the webhook event payload, the text of the comment, otherwise empty.
 
+## Results
+
+The first task, `ods-init` sets the following results:
+
+* `<REPOSITORY>-git-sha`: Commit SHA for each checked out repository
 
 ## ConfigMap and Secret resources
 
