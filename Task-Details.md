@@ -33,5 +33,6 @@ It automatically discovers value files based on the following logic:
 * `values/ENV.yml` (e.g. `values/dev.yml`) if present
 * `values/ENV-DESTINATION.yml` (e.g. `values/dev-default.yml`) if present
 
+A downside of using an umbrella chart is that the pipeline task config of the individual repos is ignored - e.g. any values overwrites would not be applied (maybe we should not allow value overwriting at all?). Another problem is that the list of repos in ods.yml, and the list of dependencies in the umbrella chart is partially duplicated, and needs to be maintained separately (it might be possible to auto-generate it as well but not sure if this really helps)
 
 
