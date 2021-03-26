@@ -1,5 +1,22 @@
 Information on each task will be available at a later stage once the tasks have been implemented.
 
+## `ods-start`
+
+### Requirements
+
+1. Clone repository at revision
+2. Read ODS config and clone child repositories
+3. For each repository, store repo related information under `.ods/`
+4. Set Bitbucket build status to "in progress"
+5. Set task results (which ones exactly?)
+
+## `ods-finish`
+
+### Requirements
+
+1. Set Bitbucket build status to "failed" or "successful"
+2. Notification (what exactly? e.g. Teams channel?)
+
 ## `ods-build-go`
 
 ### Requirements
