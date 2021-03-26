@@ -7,8 +7,19 @@ Information on each task will be available at a later stage once the tasks have 
 1. Build Go module based Go binary
 2. Run golanglint-ci
 3. Run go test
-4. Run sonnar-scanner (what
-5. Allow to run a Make target instead of 1,2,3 (together and individually)
+4. Run sonar-scanner on branch
+5. Run sonar-scanner with PR analysis
+6. Allow to run a Make target instead of 1,2,3 (together and individually)
+7. Publish results to Nexus (test results, Sonar scan)
+
+## `ods-build-image`
+
+### Requirements
+
+1. Build image based on Dockerfile
+2. Scan image with Aqua scanner
+3. Push image to registry
+7. Publish results to Nexus (Image details, Aqua scan)
 
 ## `ods-deploy-helm`
 
