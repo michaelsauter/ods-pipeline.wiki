@@ -1,5 +1,15 @@
 Information on each task will be available at a later stage once the tasks have been implemented.
 
+## `ods-build-go`
+
+### Requirements
+
+1. Build Go module based Go binary
+2. Run golanglint-ci
+3. Run go test
+4. Run sonnar-scanner (what
+5. Allow to run a Make target instead of 1,2,3 (together and individually)
+
 ## `ods-deploy-helm`
 
 This tasks depends on the workspace.
