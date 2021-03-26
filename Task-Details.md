@@ -29,6 +29,20 @@ Information on each task will be available at a later stage once the tasks have 
 6. Allow to run a Make target instead of 1,2,3 (together and individually)
 7. Publish results to Nexus (test results, Sonar scan)
 
+### Validation
+
+1. Build Go module based Go binary
+  * Source code (including 3rd party module) is transformed into executable binary
+  * Build errors stop the task
+2. Run golanglint-ci
+  * Linting errors stop the task
+3. Run go test, creating code coverage and xUnit report
+  * Test error stop the task
+  * Code coverage report exists
+  * xUnit report exists and contains specified tests
+4. Run sonar-scanner on branch
+  * ...
+
 ## `ods-build-image`
 
 ### Requirements
