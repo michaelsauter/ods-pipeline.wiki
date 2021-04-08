@@ -26,7 +26,7 @@ Information on each task will be available at a later stage once the tasks have 
 3. Run go test, creating code coverage and xUnit report
 4. Run sonar-scanner on branch
 5. Run sonar-scanner with PR analysis
-6. Allow to run a Make target instead of 1,2,3 (together and individually)
+6. Allow to run a Make target instead of 1,2,3
 7. Publish results to Nexus (test results, Sonar scan)
 
 ### Validation
